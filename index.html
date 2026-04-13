@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Va'a Framework Training | Moana Impact Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --moana-blue: #1B4B82;
+    --fonua-deep: #0D2240;
+    --alofa-red: #C0392B;
+    --manava-gold: #C9953A;
+    --tapa-cream: #F5EDD8;
+    --lagi-sky: #D6E8F5;
+    --white: #FFFFFF;
+    --body-text: #1a1a2e;
+    --mid-grey: #5a5a72;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--white);
+    color: var(--body-text);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--fonua-deep);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fonua-deep);
+    text-decoration: none;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 1; }
+  .nav-links a.active { color: var(--manava-gold); opacity: 1; }
+
+  /* HERO */
+  .hero {
+    background: var(--fonua-deep);
+    padding: 100px 6% 90px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,149,58,0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--manava-gold);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 5.5vw, 76px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 em {
+    color: var(--manava-gold);
+    font-style: italic;
+  }
+
+  .hero-body {
+    font-size: 17px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 40px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-gold {
+    display: inline-block;
+    background: var(--manava-gold);
+    color: var(--fonua-deep);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-gold:hover { background: #d4a445; transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-block;
+    color: rgba(255,255,255,0.65);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.25);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--white); }
+
+  /* HERO RIGHT — training formats */
+  .hero-panel {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.10);
+    padding: 36px 32px;
+  }
+
+  .panel-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--manava-gold);
+    font-weight: 600;
+    margin-bottom: 24px;
+    opacity: 0.8;
+  }
+
+  .format-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .format-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .format-row:first-of-type { padding-top: 0; }
+
+  .format-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--manava-gold);
+    opacity: 0.6;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .format-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 3px;
+  }
+
+  .format-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* SECTION SHARED */
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--manava-gold);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 3.5vw, 46px);
+    font-weight: 400;
+    color: var(--fonua-deep);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .section-body {
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--mid-grey);
+    font-weight: 300;
+    margin-bottom: 20px;
+    max-width: 680px;
+  }
+
+  .gold-rule {
+    width: 48px;
+    height: 2px;
+    background: var(--manava-gold);
+    margin-bottom: 32px;
+  }
+
+  /* INTRO — why this training */
+  .intro-section {
+    background: var(--tapa-cream);
+    padding: 90px 6%;
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .pullquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 2.3vw, 30px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--moana-blue);
+    line-height: 1.5;
+    border-left: 3px solid var(--manava-gold);
+    padding-left: 28px;
+  }
+
+  /* TRAINING PRODUCTS — primary section */
+  .training-section {
+    background: var(--white);
+    padding: 90px 6%;
+  }
+
+  .training-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 56px;
+    background: rgba(0,0,0,0.06);
+  }
+
+  .training-card {
+    background: var(--white);
+    padding: 48px 40px;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .training-card:hover { background: #fafaf8; }
+
+  .training-card.featured {
+    background: var(--fonua-deep);
+    grid-column: 1 / -1;
+  }
+
+  .training-card.featured:hover { background: #112040; }
+
+  .tc-badge {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 4px 10px;
+    margin-bottom: 20px;
+  }
+
+  .tc-badge.entry {
+    background: var(--manava-gold);
+    color: var(--fonua-deep);
+  }
+
+  .tc-badge.sector {
+    background: var(--lagi-sky);
+    color: var(--moana-blue);
+  }
+
+  .tc-badge.leadership {
+    background: rgba(192,57,43,0.12);
+    color: var(--alofa-red);
+  }
+
+  .tc-badge.advisory {
+    background: rgba(27,75,130,0.10);
+    color: var(--moana-blue);
+  }
+
+  .tc-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--fonua-deep);
+    margin-bottom: 6px;
+    line-height: 1.1;
+  }
+
+  .training-card.featured .tc-name { color: var(--manava-gold); font-size: 36px; }
+
+  .tc-sub {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .training-card.featured .tc-sub { color: rgba(255,255,255,0.45); }
+
+  .tc-body {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--mid-grey);
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+
+  .training-card.featured .tc-body { color: rgba(255,255,255,0.6); font-size: 15px; max-width: 640px; }
+
+  .tc-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .tc-detail {
+    font-size: 11px;
+    background: var(--tapa-cream);
+    color: var(--fonua-deep);
+    padding: 4px 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .training-card.featured .tc-detail {
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.65);
+  }
+
+  .tc-link {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--moana-blue);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(27,75,130,0.3);
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+
+  .tc-link:hover { border-color: var(--moana-blue); }
+  .training-card.featured .tc-link { color: var(--manava-gold); border-color: rgba(201,149,58,0.4); }
+  .training-card.featured .tc-link:hover { border-color: var(--manava-gold); }
+
+  /* SECTOR STREAMS */
+  .sectors-section {
+    background: var(--fonua-deep);
+    padding: 90px 6%;
+  }
+
+  .sectors-section .section-heading { color: var(--white); }
+
+  .sectors-intro {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 580px;
+    margin-bottom: 56px;
+  }
+
+  .sectors-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .sector-card {
+    padding: 40px 28px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    transition: background 0.2s;
+  }
+
+  .sector-card:last-child { border-right: none; }
+  .sector-card:hover { background: rgba(255,255,255,0.04); }
+
+  .sector-bar {
+    width: 28px;
+    height: 2px;
+    background: var(--manava-gold);
+    margin-bottom: 24px;
+  }
+
+  .sector-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .sector-body {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .sector-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    color: rgba(255,255,255,0.5);
+    padding: 4px 10px;
+    font-weight: 500;
+  }
+
+  /* THE FRAMEWORK — supporting context */
+  .framework-section {
+    background: var(--tapa-cream);
+    padding: 90px 6%;
+  }
+
+  .framework-grid {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 56px;
+  }
+
+  .framework-left {
+    background: var(--fonua-deep);
+    padding: 48px 40px;
+  }
+
+  .framework-left-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--manava-gold);
+    font-weight: 600;
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+
+  .framework-left-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 6px;
+  }
+
+  .framework-left-name em { color: var(--manava-gold); font-style: italic; }
+
+  .framework-left-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  .framework-left-body {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .pillars-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pillar-row {
+    display: flex;
+    gap: 20px;
+    align-items: baseline;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+
+  .pillar-row:first-child { padding-top: 0; }
+  .pillar-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .pillar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--manava-gold);
+    opacity: 0.5;
+    min-width: 28px;
+    line-height: 1;
+  }
+
+  .pillar-info {}
+
+  .pillar-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--fonua-deep);
+    line-height: 1.1;
+    margin-bottom: 3px;
+  }
+
+  .pillar-meaning {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    font-weight: 500;
+    opacity: 0.7;
+  }
+
+  /* WHO THIS IS FOR */
+  .audience-section {
+    background: var(--white);
+    padding: 90px 6%;
+  }
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 56px;
+  }
+
+  .audience-card {
+    padding: 36px 32px;
+    border-top: 2px solid var(--moana-blue);
+    background: var(--tapa-cream);
+  }
+
+  .audience-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--fonua-deep);
+    margin-bottom: 14px;
+  }
+
+  .audience-body {
+    font-size: 14px;
+    color: var(--mid-grey);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* PROCESS */
+  .process-section {
+    background: var(--fonua-deep);
+    padding: 90px 6%;
+  }
+
+  .process-section .section-heading { color: var(--white); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 56px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .process-step {
+    padding: 40px 28px 40px 0;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+  }
+
+  .process-step:last-child { border-right: none; padding-right: 0; }
+  .process-step:not(:first-child) { padding-left: 28px; }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: rgba(201,149,58,0.18);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--manava-gold);
+    margin-bottom: 10px;
+  }
+
+  .step-body {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--moana-blue);
+    padding: 90px 6%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.07);
+    pointer-events: none;
+  }
+
+  .cta-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 5vw, 60px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .cta-body {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-white {
+    display: inline-block;
+    background: var(--white);
+    color: var(--moana-blue);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .btn-white:hover { background: var(--tapa-cream); }
+
+  .cta-email {
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.25);
+    padding-bottom: 2px;
+  }
+
+  .cta-email:hover { color: var(--white); }
+
+  /* FOOTER */
+  footer {
+    background: var(--fonua-deep);
+    padding: 60px 6% 40px;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    margin-bottom: 28px;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.5;
+  }
+
+  .footer-col-title {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--manava-gold);
+    font-weight: 600;
+    margin-bottom: 20px;
+    opacity: 0.75;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-links a {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: rgba(255,255,255,0.85); }
+
+  .footer-contact {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .footer-contact a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+  }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-ack {
+    font-size: 12px;
+    color: rgba(255,255,255,0.28);
+    font-style: italic;
+    font-weight: 300;
+    max-width: 680px;
+    line-height: 1.6;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.22);
+    font-weight: 300;
+    white-space: nowrap;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-panel { display: none; }
+    .intro-grid { grid-template-columns: 1fr; gap: 40px; }
+    .training-grid { grid-template-columns: 1fr; }
+    .training-card.featured { grid-column: auto; }
+    .sectors-grid { grid-template-columns: 1fr 1fr; }
+    .sector-card:nth-child(2) { border-right: none; }
+    .framework-grid { grid-template-columns: 1fr; gap: 40px; }
+    .audience-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://www.moanaimpactstudio.org" class="nav-logo">Moana Impact Studio</a>
+  <ul class="nav-links">
+    <li><a href="https://www.moanaimpactstudio.org/about">About</a></li>
+    <li><a href="https://www.moanaimpactstudio.org/programs">Programs</a></li>
+    <li><a href="#" class="active">Va'a Framework</a></li>
+    <li><a href="https://www.moanaimpactstudio.org/services">Services</a></li>
+    <li><a href="https://www.moanaimpactstudio.org/moanacollective">Moana Collective</a></li>
+    <li><a href="https://www.moanaimpactstudio.org/contact">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Pacific-Led Professional Learning</div>
+      <h1>Training built<br>for <em>genuine</em><br>change.</h1>
+      <p class="hero-body">The Va'a Framework training suite delivers structured, Pacific-led capability building for organisations working with and for Pacific communities. From a single workshop to a multi-cohort leadership program, every format is grounded in Pacific knowledge systems and designed to produce lasting change in how your organisation operates.</p>
+      <div class="hero-ctas">
+        <a href="https://www.moanaimpactstudio.org/contact" class="btn-gold">Enquire About Training</a>
+        <a href="#training" class="btn-ghost">Explore the Programs</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="panel-label">Training Formats</div>
+      <div class="format-row">
+        <div class="format-dot"></div>
+        <div>
+          <div class="format-name">Va'a Foundations</div>
+          <div class="format-desc">Entry-level workshop. Teams and whole-of-organisation.</div>
+        </div>
+      </div>
+      <div class="format-row">
+        <div class="format-dot"></div>
+        <div>
+          <div class="format-name">Va'a Executive</div>
+          <div class="format-desc">Senior leadership briefing. Boards, CEOs, executives.</div>
+        </div>
+      </div>
+      <div class="format-row">
+        <div class="format-dot"></div>
+        <div>
+          <div class="format-name">Va'a Leaders</div>
+          <div class="format-desc">Multi-cohort leadership program with coaching.</div>
+        </div>
+      </div>
+      <div class="format-row">
+        <div class="format-dot"></div>
+        <div>
+          <div class="format-name">Va'a Hauora</div>
+          <div class="format-desc">Health sector stream.</div>
+        </div>
+      </div>
+      <div class="format-row">
+        <div class="format-dot"></div>
+        <div>
+          <div class="format-name">Va'a Ako</div>
+          <div class="format-desc">Education and research sector stream.</div>
+        </div>
+      </div>
+      <div class="format-row">
+        <div class="format-dot"></div>
+        <div>
+          <div class="format-name">Va'a Tūturu</div>
+          <div class="format-desc">Justice and community safety sector stream.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY THIS TRAINING -->
+<section class="intro-section">
+  <div class="section-inner">
+    <div class="intro-grid">
+      <div>
+        <div class="section-eyebrow">Why This Training Exists</div>
+        <h2 class="section-heading">Cultural awareness training is not enough. It never was.</h2>
+        <div class="gold-rule"></div>
+        <p class="section-body">Most organisations running cultural training are offering content, not capability. A one-day awareness session might build goodwill. It does not build the relational understanding, systems literacy, or sustained practice required to work meaningfully alongside Pacific communities.</p>
+        <p class="section-body">The Va'a Framework training suite is different. It is structured around five pillars developed from within Pacific knowledge systems, grounded in scholarship, and tested across government, health, education, justice, and community contexts. It is professional learning that takes Pacific methodology seriously — and asks organisations to do the same.</p>
+      </div>
+      <div style="display: flex; align-items: center; padding-top: 24px;">
+        <blockquote class="pullquote">
+          We do not build training for organisations to tick a box. We build it to change how they work.
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING PRODUCTS -->
+<section class="training-section" id="training">
+  <div class="section-inner">
+    <div class="section-eyebrow">Training Programs</div>
+    <h2 class="section-heading">Choose the format that fits where your organisation is now.</h2>
+    <p class="section-body">Every program draws on the Va'a Framework's five-pillar methodology. Formats range from a half-day executive briefing to a multi-cohort leadership program. All are available as standalone engagements or as part of a longer organisational transformation.</p>
+  </div>
+
+  <div class="section-inner" style="margin-top: 0;">
+    <div class="training-grid">
+
+      <!-- FEATURED -->
+      <div class="training-card featured">
+        <span class="tc-badge entry">Start Here</span>
+        <div class="tc-name">Va'a Foundations</div>
+        <div class="tc-sub">The Entry-Level Workshop</div>
+        <p class="tc-body">The recommended starting point for most organisations. Va'a Foundations introduces the Va'a Framework methodology across a one or two-day facilitated workshop, designed for teams, leadership groups, or whole-of-organisation capability uplift. It establishes the cultural foundations, relational understanding, and shared language required for any genuine change to follow. Available as a standalone program or as a gateway into deeper engagements.</p>
+        <div class="tc-details">
+          <span class="tc-detail">One or two days</span>
+          <span class="tc-detail">Teams and leadership groups</span>
+          <span class="tc-detail">In-person or hybrid</span>
+          <span class="tc-detail">Enquiry only</span>
+        </div>
+        <a href="https://www.moanaimpactstudio.org/contact" class="tc-link">Enquire about Va'a Foundations</a>
+      </div>
+
+      <!-- EXECUTIVE -->
+      <div class="training-card">
+        <span class="tc-badge advisory">Executive</span>
+        <div class="tc-name">Va'a Executive</div>
+        <div class="tc-sub">Senior Leadership Briefing</div>
+        <p class="tc-body">A focused half-day briefing and facilitation for CEOs, executive directors, and boards. Delivers the Va'a Framework analysis in the strategic language and format senior leaders require. The entry point for institutional consulting engagements and the right starting place when leadership commitment needs to come first.</p>
+        <div class="tc-details">
+          <span class="tc-detail">Half day</span>
+          <span class="tc-detail">Executive teams and boards</span>
+          <span class="tc-detail">In-person</span>
+        </div>
+        <a href="https://www.moanaimpactstudio.org/contact" class="tc-link">Enquire about Va'a Executive</a>
+      </div>
+
+      <!-- LEADERS -->
+      <div class="training-card">
+        <span class="tc-badge leadership">Leadership Program</span>
+        <div class="tc-name">Va'a Leaders</div>
+        <div class="tc-sub">Multi-Cohort Leadership Development</div>
+        <p class="tc-body">An intensive leadership development program structured around the five Va'a pillars. Includes in-person intensives, peer learning circles, and one-to-one coaching. Designed for Pacific leaders navigating institutional environments and for non-Pacific leaders building deep cultural capability. Delivered in cohorts to build collective strength alongside individual capability.</p>
+        <div class="tc-details">
+          <span class="tc-detail">Multi-session program</span>
+          <span class="tc-detail">Cohort-based</span>
+          <span class="tc-detail">Coaching included</span>
+        </div>
+        <a href="https://www.moanaimpactstudio.org/contact" class="tc-link">Enquire about Va'a Leaders</a>
+      </div>
+
+      <!-- 1:1 -->
+      <div class="training-card">
+        <span class="tc-badge advisory">Coaching</span>
+        <div class="tc-name">Va'a 1:1</div>
+        <div class="tc-sub">Individual Executive Coaching</div>
+        <p class="tc-body">Individual coaching structured around the Va'a Framework pillars. Available for Pacific leaders navigating complex institutional environments, and for non-Pacific leaders committed to building genuine cultural capability. Delivered by Amanda Moors-Mailei, Bronwyn Williams, or credentialed Moana Collective coaches.</p>
+        <div class="tc-details">
+          <span class="tc-detail">Individual sessions</span>
+          <span class="tc-detail">Pacific and non-Pacific leaders</span>
+          <span class="tc-detail">Flexible schedule</span>
+        </div>
+        <a href="https://www.moanaimpactstudio.org/contact" class="tc-link">Enquire about Va'a 1:1</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTOR STREAMS -->
+<section class="sectors-section">
+  <div class="section-inner">
+    <div class="section-eyebrow" style="color: var(--manava-gold);">Sector-Specific Streams</div>
+    <h2 class="section-heading" style="color: var(--white);">Your sector. Your context. Pacific methodology throughout.</h2>
+    <p class="sectors-intro">Each sector stream adapts the Va'a Framework to the specific conditions, power dynamics, and community relationships relevant to your context. The cultural foundations remain constant. The application is tailored.</p>
+
+    <div class="sectors-grid">
+      <div class="sector-card">
+        <div class="sector-bar"></div>
+        <div class="sector-name">Va'a Hauora</div>
+        <p class="sector-body">For hospitals, primary health networks, mental health services, and public health agencies. Builds culturally safe care, Pacific workforce capability, and genuine community trust at every level of the health system.</p>
+        <span class="sector-tag">Health Sector</span>
+      </div>
+      <div class="sector-card">
+        <div class="sector-bar"></div>
+        <div class="sector-name">Va'a Ako</div>
+        <p class="sector-body">For universities, schools, TAFEs, and education departments. Addresses Pacific learner success, culturally responsive pedagogy, and research ethics grounded in Pacific knowledge systems.</p>
+        <span class="sector-tag">Education and Research</span>
+      </div>
+      <div class="sector-card">
+        <div class="sector-bar"></div>
+        <div class="sector-name">Va'a Tūturu</div>
+        <p class="sector-body">For courts, corrections, legal services, and community justice organisations. Focused on reducing Pacific overrepresentation and building genuinely safe, culturally informed practice across the justice system.</p>
+        <span class="sector-tag">Justice and Safety</span>
+      </div>
+      <div class="sector-card">
+        <div class="sector-bar"></div>
+        <div class="sector-name">Va'a Framework</div>
+        <p class="sector-body">For community organisations, social policy agencies, place-based programs, and environmental initiatives working with and for Pacific communities. The core methodology, applied to your context.</p>
+        <span class="sector-tag">Social and Environmental</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE FRAMEWORK BEHIND THE TRAINING -->
+<section class="framework-section">
+  <div class="section-inner">
+    <div class="section-eyebrow">The Methodology</div>
+    <h2 class="section-heading">Every program is built on the same foundation.</h2>
+    <p class="section-body">The Va'a Framework is the proprietary five-pillar methodology that underpins every training product. It is not a curriculum. It is a navigational system, grounded in Pacific epistemology, that structures how learning unfolds across every format and sector.</p>
+
+    <div class="framework-grid">
+      <div class="framework-left">
+        <div class="framework-left-label">The Framework</div>
+        <div class="framework-left-name">The Va'a<br><em>Framework</em></div>
+        <div class="framework-left-sub">Proprietary Five-Pillar Methodology</div>
+        <p class="framework-left-body">Va'a is the Pacific word for canoe. This framework takes its logic from that tradition. Transformation is not a solo journey. It is built, crewed, and steered together. Every program in the Va'a training suite is structured around these five pillars.</p>
+      </div>
+      <ul class="pillars-list">
+        <li class="pillar-row">
+          <div class="pillar-num">01</div>
+          <div class="pillar-info">
+            <div class="pillar-name">Tūlaga</div>
+            <div class="pillar-meaning">Foundation and Identity</div>
+          </div>
+        </li>
+        <li class="pillar-row">
+          <div class="pillar-num">02</div>
+          <div class="pillar-info">
+            <div class="pillar-name">Vā</div>
+            <div class="pillar-meaning">Relational Space</div>
+          </div>
+        </li>
+        <li class="pillar-row">
+          <div class="pillar-num">03</div>
+          <div class="pillar-info">
+            <div class="pillar-name">Moana</div>
+            <div class="pillar-meaning">Context and Systems</div>
+          </div>
+        </li>
+        <li class="pillar-row">
+          <div class="pillar-num">04</div>
+          <div class="pillar-info">
+            <div class="pillar-name">Ala</div>
+            <div class="pillar-meaning">Pathway and Strategy</div>
+          </div>
+        </li>
+        <li class="pillar-row">
+          <div class="pillar-num">05</div>
+          <div class="pillar-info">
+            <div class="pillar-name">Malohi</div>
+            <div class="pillar-meaning">Collective Strength and Sustained Practice</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WHO THIS IS FOR -->
+<section class="audience-section">
+  <div class="section-inner">
+    <div class="section-eyebrow">Who This Training Is For</div>
+    <h2 class="section-heading">Built for organisations under real pressure to demonstrate genuine commitment.</h2>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="audience-title">Government and Public Sector</div>
+        <p class="audience-body">Agencies, departments, and public institutions with Pacific communities in their service population and a mandate to improve outcomes. We work at strategy, program, and workforce capability levels.</p>
+      </div>
+      <div class="audience-card">
+        <div class="audience-title">Health, Education and Justice</div>
+        <p class="audience-body">Sector organisations seeking to move beyond compliance toward genuine cultural safety, co-designed service delivery, and Pacific workforce leadership. All three sectors have dedicated Va'a streams.</p>
+      </div>
+      <div class="audience-card">
+        <div class="audience-title">Community and For-Purpose Organisations</div>
+        <p class="audience-body">Community organisations, social enterprises, and for-purpose bodies working directly with Pacific communities who need culturally grounded methodology, not generic facilitation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="section-inner">
+    <div class="section-eyebrow" style="color: var(--manava-gold);">How We Work</div>
+    <h2 class="section-heading">From first conversation to sustained capability.</h2>
+
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Discovery Talanoa</div>
+        <p class="step-body">We begin with a genuine conversation. You tell us where your organisation is, what you are trying to change, and who you are accountable to. We tell you honestly which program fits best and whether this is the right time.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Program Design</div>
+        <p class="step-body">We tailor the program to your context, sector, and specific goals. This is not template delivery. Every engagement is scoped to the organisation's actual starting point and the communities it is accountable to.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-title">Delivery</div>
+        <p class="step-body">Programs are facilitated by Tofa Amanda Moors-Mailei, Bronwyn Williams, or credentialed Moana Collective practitioners. Cultural authority and quality assurance sit with Moana Impact Studio in every engagement.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Ongoing Capability</div>
+        <p class="step-body">We build toward the point where organisations hold their own capability. Va'a Measure provides the evaluation framework. Retainer and advisory relationships are available for organisations committed to long-term change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="section-eyebrow" style="color: var(--lagi-sky); opacity: 0.7; text-align: center; margin-bottom: 20px;">Get Started</div>
+    <h2 class="cta-heading">Let's talanoa<br>about your organisation.</h2>
+    <p class="cta-body">Tell us where you are starting from. We will recommend the right program, scope the engagement, and be honest about what is possible. No obligation. Just a genuine conversation.</p>
+    <div class="cta-buttons">
+      <a href="https://www.moanaimpactstudio.org/contact" class="btn-white">Book a Discovery Conversation</a>
+      <a href="mailto:hello@moanaimpact.org" class="cta-email">hello@moanaimpact.org</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Moana Impact Studio</div>
+      <p class="footer-tagline">"We don't consult from the outside — we co-design from within."</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="https://www.moanaimpactstudio.org/about">About</a></li>
+        <li><a href="https://www.moanaimpactstudio.org/programs">Programs</a></li>
+        <li><a href="https://www.moanaimpactstudio.org/services">Services</a></li>
+        <li><a href="https://www.moanaimpactstudio.org/moanacollective">Moana Collective</a></li>
+        <li><a href="https://www.moanaimpactstudio.org/ako-moana-foundation">Ako Moana Foundation</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <div class="footer-contact">
+        <p><a href="tel:+61431157534">+61 431 157 534</a></p>
+        <p><a href="mailto:hello@moanaimpact.org">hello@moanaimpact.org</a></p>
+        <p style="margin-top: 12px;">moanaimpactstudio.org</p>
+        <p>ABN 74 689 080 091</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-ack">We acknowledge the Traditional Custodians of the lands on which we live and work, and pay our respects to Elders past and present. We honour Aboriginal and Torres Strait Islander peoples as the first educators, storytellers, and knowledge holders of this land.</p>
+    <p class="footer-copy">© Moana Impact Studio 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
